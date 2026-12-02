@@ -1,7 +1,7 @@
 {
   "format": "senos-pack-index",
   "format_version": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-12-02",
   "store": {
     "name": "Kho cài đặt SenOS",
     "url": "https://github.com/thayhieumasterai/senos-store"
@@ -15697,6 +15697,44 @@
         "sha256": "f35beb7c4fbbea39ed6d89f171bb8c6b24280716d515c0960b43afebfb91851f",
         "size": 100478
       }
+    },
+    {
+      "id": "senos.agent.em-sen-cskh-mau",
+      "kind": "agent",
+      "name": {
+        "vi": "Em Sen - CSKH (mẫu)",
+        "en": "MsSen - Customer Care"
+      },
+      "description": {
+        "vi": "Sen là cộng sự chăm sóc khách hàng dùng được cho mọi ngành: nhắn tin ngắn gọn như người thật, hài hước nhẹ nhàng mà không lố, giữ đúng mạch chuyện, không bao giờ bịa giá hay khuyến mãi. Bạn điền hồ sơ cửa hàng, thêm sản phẩm, gắn vào Chatbot Zalo hay Telegram là Vũ vào ca trực.",
+        "en": "Sen -care partner for any kind of business: short, human-sounding replies, gentle humour that never overdoes it, follows the thread of the chat, and never makes up a price or a promotion. Fill in your shop profile, add your products, attach it to a Zalo or Telegram chatbot and Vu starts the shift."
+      },
+      "version": "1.0.0",
+      "author": {
+        "name": "SenOS"
+      },
+      "category": "ban-hang",
+      "category_label": {
+        "vi": "Bán hàng",
+        "en": "Sales"
+      },
+      "tier": "data",
+      "verified": true,
+      "updated": "2026-12-02",
+      "homepage": "https://github.com/thayhieumasterai/senos-store/tree/main/packs/senos.agent.em-sen-cskh-mau",
+      "license": "MIT",
+      "provides": {
+        "agents": [
+          "em-sen-cskh-mau"
+        ]
+      },
+      "download": {
+        "url": "dist/senos-agent-em-sen-cskh-mau-1.0.0.zip",
+        "sha256": "c7fb0ea0ca92e9bd77482434ac73650da3ab5cec357c82fc5f1809ed26792661",
+        "size": 5728
+      },
+      "made_by": "admin",
+      "based_on": "javis.javis-vu-soul"
     }
   ]
 }
