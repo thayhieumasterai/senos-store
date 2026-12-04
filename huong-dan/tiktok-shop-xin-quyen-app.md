@@ -1,8 +1,8 @@
-# Xin quyền app TikTok Shop để Javis trả lời chat người mua
+# Xin quyền app TikTok Shop để SenOS trả lời chat người mua
 
 Muốn gói **TikTok Shop: Chat với người mua** chạy, bạn cần một **app của riêng shop** trên TikTok Shop
 Partner Center, và app đó phải được TikTok Shop **duyệt quyền Customer Service** (quyền đọc và trả lời
-chat của người mua). Hướng dẫn này đi từng bước, từ lúc chưa có gì tới lúc có đủ 3 thứ dán vào Javis:
+chat của người mua). Hướng dẫn này đi từng bước, từ lúc chưa có gì tới lúc có đủ 3 thứ dán vào SenOS:
 
 - **App key**
 - **App secret**
@@ -28,14 +28,14 @@ Kiểm đủ 6 điều này trước, thiếu một cái là dễ bị kẹt gi�
 4. **Giấy tờ khớp nhau:** nếu là doanh nghiệp, giấy phép kinh doanh phải đăng ký ở Việt Nam, và tên
    người đại diện trên giấy phép phải trùng với tài khoản shop.
 5. **Một email** để làm tài khoản nhà phát triển (nên là email của công ty hoặc của chủ shop).
-6. **Javis mở được bằng địa chỉ https**, ví dụ `https://javis.tenmien.vn` (tên miền riêng hoặc
+6. **SenOS mở được bằng địa chỉ https**, ví dụ `https://javis.tenmien.vn` (tên miền riêng hoặc
    Cloudflare Tunnel). Địa chỉ `.ts.net` của Tailscale không dùng được, vì TikTok Shop ở ngoài mạng
    của bạn.
 
 ## Bước 1. Đăng ký nhà phát triển trên Partner Center
 
 1. Mở **partner.tiktokshop.com**.
-   (Shop ở Mỹ dùng trang riêng là partner.us.tiktokshop.com. Gói Javis mới thử cho shop ngoài Mỹ.)
+   (Shop ở Mỹ dùng trang riêng là partner.us.tiktokshop.com. Gói SenOS mới thử cho shop ngoài Mỹ.)
 2. Bấm đăng ký, tạo tài khoản Partner bằng email ở trên.
 3. Chọn **khu vực kinh doanh là Việt Nam**. Chọn kỹ: khu vực này **không đổi được** về sau, và phải
    khớp với giấy phép kinh doanh.
@@ -57,17 +57,17 @@ nhà phát triển cho shop.
 2. Chọn loại **Custom app**. Đây là app dùng riêng cho shop của bạn: chia sẻ bằng link cấp quyền,
    không lên chợ ứng dụng của TikTok Shop, và **không cần duyệt app** khi dùng cho ít hơn 25 shop.
 3. Điền thông tin:
-   - **Tên app:** ví dụ `Javis CSKH Shop ABC`.
+   - **Tên app:** ví dụ `SenOS CSKH Shop ABC`.
    - **Danh mục dịch vụ:** chọn **Customer Service** nếu có, không có thì chọn danh mục gần nhất.
    - **Thị trường:** Việt Nam. **Loại người bán:** người bán trong nước (local seller).
 4. Bật **Enable API** (cho phép app gọi API của TikTok Shop).
-5. Ô **Redirect URL**: dán địa chỉ chuyển hướng mà Javis hiện ra. Cách lấy:
-   - Trong Javis, mở **Chatbot**, tab **Tài khoản bot**, bấm **Thêm tài khoản**, chọn **TikTok Shop**.
+5. Ô **Redirect URL**: dán địa chỉ chuyển hướng mà SenOS hiện ra. Cách lấy:
+   - Trong SenOS, mở **Chatbot**, tab **Tài khoản bot**, bấm **Thêm tài khoản**, chọn **TikTok Shop**.
    - Form hiện địa chỉ dạng `https://javis.tenmien.vn/ext/tiktok-shop-inbox/callback`. Chép nguyên
      địa chỉ đó.
-   - Lưu ý: mở Javis bằng đúng tên miền https của bạn rồi mới chép. Mở bằng IP hay `localhost` thì
+   - Lưu ý: mở SenOS bằng đúng tên miền https của bạn rồi mới chép. Mở bằng IP hay `localhost` thì
      địa chỉ sai.
-6. Phần **Webhook** để trống. Javis tự hỏi TikTok Shop vài giây một lần nên không cần webhook.
+6. Phần **Webhook** để trống. SenOS tự hỏi TikTok Shop vài giây một lần nên không cần webhook.
 7. Lưu app.
 8. Mở app vừa tạo, vào **Basic Information** (hoặc khối **Credentials**), chép lại 3 thứ:
    - **App key**
@@ -75,19 +75,19 @@ nhà phát triển cho shop.
    - **Service ID**
 
 **App secret giống như mật khẩu.** Đừng gửi qua chat, đừng dán lên trang web lạ. Chỉ dán vào form
-của Javis: Javis mã hoá rồi mới lưu, và chỉ gửi nó tới TikTok Shop.
+của SenOS: SenOS mã hoá rồi mới lưu, và chỉ gửi nó tới TikTok Shop.
 
 ## Bước 3. Bật quyền API cho app
 
 1. Vào **App & Service**, chọn app, bấm **Manage**, rồi **Manage API**.
-2. Bật **Shop Authorized Information**. Javis cần quyền này để biết app được cấp quyền cho shop nào
+2. Bật **Shop Authorized Information**. SenOS cần quyền này để biết app được cấp quyền cho shop nào
    và lấy mã shop.
 3. Tìm **Customer Service** (mã quyền `seller.customer_service`), bấm xin quyền (Apply).
    Quyền này **mặc định tắt** và phải được TikTok Shop duyệt riêng. Xem bước 4 để viết đơn.
 4. Nếu **không thấy Customer Service trong danh sách**: một số tài khoản không tự bật được mà phải
    xin TikTok Shop cấp. Gửi yêu cầu qua AM, hoặc mở yêu cầu hỗ trợ (ticket) trong Partner Center,
    nói rõ bạn là người bán tự làm công cụ chăm sóc khách cho shop mình.
-5. **Chỉ bật quyền cần dùng.** TikTok Shop ghi rõ bật thừa quyền làm việc duyệt lâu hơn. Gói Javis
+5. **Chỉ bật quyền cần dùng.** TikTok Shop ghi rõ bật thừa quyền làm việc duyệt lâu hơn. Gói SenOS
    chỉ cần 2 quyền ở trên.
 
 ## Bước 4. Viết đơn xin quyền Customer Service
@@ -98,7 +98,7 @@ màn hình chat thật đang chạy. Người bán có đội kỹ thuật riên
 
 Chuẩn bị:
 
-- **2 đến 4 ảnh chụp màn hình** Javis: trang **Chatbot**, tab **Hòm thư bot** có khung chat, và tab
+- **2 đến 4 ảnh chụp màn hình** SenOS: trang **Chatbot**, tab **Hòm thư bot** có khung chat, và tab
   **Tạo chatbot** với cài đặt bot. Nếu được, quay một video ngắn 1 đến 2 phút: tin khách tới, bot trả lời, nhân viên vào trả lời
   tay.
 - **Tên shop và Shop ID**.
@@ -135,14 +135,14 @@ Expected volume: about [number] conversations per day.
   bảng câu hỏi theo đúng thực tế: dữ liệu nằm trên máy chủ của bạn, token được mã hoá, không chia sẻ
   cho ai.
 
-## Bước 6. Nối app vào Javis
+## Bước 6. Nối app vào SenOS
 
 Khi quyền Customer Service đã được duyệt:
 
-1. Cài gói **TikTok Shop: Chat với người mua** ở Javis Store (nếu chưa cài).
+1. Cài gói **TikTok Shop: Chat với người mua** ở Kho SenOS (nếu chưa cài).
 2. Mở **Chatbot**, tab **Tài khoản bot**, bấm **Thêm tài khoản**, chọn **TikTok Shop**.
-3. Dán **App key**, **App secret**, **Service ID**. Bấm **Tải shop** một lần để Javis lưu app (lần
-   này Javis báo "chưa có shop nào cấp quyền" là bình thường).
+3. Dán **App key**, **App secret**, **Service ID**. Bấm **Tải shop** một lần để SenOS lưu app (lần
+   này SenOS báo "chưa có shop nào cấp quyền" là bình thường).
 4. Mở **Link cấp quyền** trên form, đăng nhập **tài khoản chính của shop**, bấm đồng ý. Trang báo
    "Đã cấp quyền" là xong.
 5. Quay lại form, bấm **Tải shop**, chọn shop, lưu.
@@ -156,21 +156,21 @@ Xem thêm các lưu ý khi chạy (luật sàn, nhân viên trả lời, ảnh, 
 - **Lỗi có mã `105005`, hoặc báo thiếu quyền (scope):** app chưa có đủ quyền. Bật quyền còn thiếu
   trong **Manage API**, rồi **mở lại Link cấp quyền** để shop cấp lại. Quyền mới chỉ có hiệu lực sau
   khi shop cấp quyền lại.
-- **Javis báo "App cần quyền Customer Service do TikTok Shop duyệt":** quyền Customer Service chưa
+- **SenOS báo "App cần quyền Customer Service do TikTok Shop duyệt":** quyền Customer Service chưa
   được duyệt, hoặc được duyệt sau lúc shop cấp quyền. Chờ duyệt xong rồi mở lại Link cấp quyền.
-- **Javis báo "Shop này chưa được cấp quyền cho app":** chưa mở Link cấp quyền, hoặc đăng nhập nhầm
+- **SenOS báo "Shop này chưa được cấp quyền cho app":** chưa mở Link cấp quyền, hoặc đăng nhập nhầm
   tài khoản (tài khoản phụ, shop khác). Mở lại link bằng tài khoản chính.
 - **Trang cấp quyền của TikTok Shop báo lỗi địa chỉ chuyển hướng:** Redirect URL trong app khác với
-  địa chỉ Javis đang hiện. Chép lại đúng địa chỉ trên form, dán vào app, lưu, thử lại.
+  địa chỉ SenOS đang hiện. Chép lại đúng địa chỉ trên form, dán vào app, lưu, thử lại.
 - **Trang "Link cấp quyền đã hết hạn":** link chỉ dùng được một lần và trong 30 phút. Mở lại link
   mới từ form.
-- **Javis tắt quá lâu, token hết hạn:** mở lại Link cấp quyền là chạy lại, không mất cài đặt bot.
+- **SenOS tắt quá lâu, token hết hạn:** mở lại Link cấp quyền là chạy lại, không mất cài đặt bot.
 - **Nối từ 25 shop trở lên vào một app:** TikTok Shop yêu cầu duyệt app. Với một shop thì không cần.
 
 ## Không xin được quyền thì sao
 
 - **Dùng gói Pancake hội thoại:** Pancake đã có sẵn quyền chat của TikTok Shop. Bạn nối shop vào
-  Pancake, rồi dán token của page vào Javis là chạy, không cần xin quyền gì (xem
+  Pancake, rồi dán token của page vào SenOS là chạy, không cần xin quyền gì (xem
   [hướng dẫn Pancake](pancake-inbox.md)).
 - **Chat TikTok cá nhân** (không phải TikTok Shop) không đi qua API này. Dùng gói **Zernio** (xem
   [hướng dẫn Zernio](zernio.md)).

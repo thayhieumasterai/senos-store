@@ -3,7 +3,7 @@
     POST /ext/shopee-inbox/shops      owner only. The form's "Load shops": saves the app (key encrypted) and lists the
                                       shops that already authorized it.
     GET  /ext/shopee-inbox/authorize  owner only. Makes a one-use state and sends the owner to Shopee's authorization
-                                      page, with this Javis's callback (state inside) as the redirect.
+                                      page, with this SenOS's callback (state inside) as the redirect.
     GET  /ext/shopee-inbox/callback   public: Shopee sends the owner's browser back here with `code`, `shop_id` and the
                                       state. Nothing happens without a fresh state made by authorize.
 """
@@ -76,9 +76,9 @@ async def _authorize(request, ctx):
     a = m.app_of(partner_id) if m else {}
     if not m or not a.get("partner_key"):
         return _page(localefmt.chu("Chưa đủ thông tin app", "The app is not set up yet"), localefmt.chu(
-            "Điền Partner ID và Partner key trên form thêm tài khoản, bấm Tải shop một lần để Javis lưu app, rồi mở "
+            "Điền Partner ID và Partner key trên form thêm tài khoản, bấm Tải shop một lần để SenOS lưu app, rồi mở "
             "lại link này.",
-            "Fill in the Partner ID and Partner key on the add-account form, press Load shops once so Javis saves the "
+            "Fill in the Partner ID and Partner key on the add-account form, press Load shops once so SenOS saves the "
             "app, then open this link again."), False)
     base = web_security.external_base(request.url.scheme, request.url.netloc,
                                       request.headers.get("x-forwarded-proto", ""),
@@ -95,15 +95,15 @@ async def _callback(request, ctx):
     code = str(q.get("code") or "").strip()
     if not partner_id or not code:
         return _page(localefmt.chu("Link cấp quyền đã hết hạn", "The authorization link has expired"), localefmt.chu(
-            "Mở lại Link cấp quyền trên form thêm tài khoản của Javis.",
-            "Open the Authorization link on Javis's add-account form again."), False)
+            "Mở lại Link cấp quyền trên form thêm tài khoản của SenOS.",
+            "Open the Authorization link on SenOS's add-account form again."), False)
     try:
         shop = await m.complete_authorization(partner_id, code, str(q.get("shop_id") or "").strip())
     except m.ShopeeError as e:
         return _page(localefmt.chu("Chưa cấp quyền được", "The authorization did not go through"), str(e), False)
     return _page(localefmt.chu("Đã cấp quyền", "Authorized"), localefmt.chu(
-        f"Shop: {shop['shop_name']}. Quay lại form thêm tài khoản của Javis, bấm Tải shop rồi chọn shop.",
-        f"Shop: {shop['shop_name']}. Go back to Javis's add-account form, press Load shops and pick the shop."), True)
+        f"Shop: {shop['shop_name']}. Quay lại form thêm tài khoản của SenOS, bấm Tải shop rồi chọn shop.",
+        f"Shop: {shop['shop_name']}. Go back to SenOS's add-account form, press Load shops and pick the shop."), True)
 
 
 def register(ctx):

@@ -1,15 +1,15 @@
-"""The Pancake inbox channel of javis.pancake-chat (channels/pancake.py + plugins/pancake-inbox), on a real Javis OS.
+"""The Pancake inbox channel of javis.pancake-chat (channels/pancake.py + plugins/pancake-inbox), on a real SenOS.
 
     JAVIS_OS_DIR=../javis-os python tests/javis.pancake-chat/test_pancake_channel.py
 
 No network: a fake Pancake API on 127.0.0.1 stands in for pages.fm (JAVIS_PANCAKE_API, loopback only). The pack is
-copied into a temporary state dir and consented like the installer does, then checked through Javis's own routes and
+copied into a temporary state dir and consented like the installer does, then checked through SenOS's own routes and
 the transport itself:
 1. The channel loads from the pack, with its logo, its declared form and the network select.
 2. Page id prefix -> network (Shopee, TikTok Shop, TikTok, Facebook...).
 3. The plugin's Check page route answers one option with the network, and never echoes the token on a refusal.
 4. An account is created through POST /channels/accounts; a Facebook page needs the duplicate acknowledgement.
-5. The poller: the first look is history (nothing answered), a new customer message is answered once, Javis's own
+5. The poller: the first look is history (nothing answered), a new customer message is answered once, SenOS's own
    reply is not taken for a staff reply, a staff reply goes to the inbox as staff, the page's auto message is ignored,
    a photo is downloaded, and a restart neither answers again nor misses the next message.
 6. Replying from the inbox (gui, send_file), settings validation, a bad token stops the poller with a clear error.
@@ -30,11 +30,11 @@ PACK = STORE / "packs" / "javis.pancake-chat"
 ROOT = Path(os.environ.get("JAVIS_OS_DIR") or (STORE.parent / "javis-os")).resolve()
 SERVER = ROOT / "server"
 if not (SERVER / "channels" / "__init__.py").is_file():
-    raise SystemExit(f"Javis OS checkout not found at {ROOT} (set JAVIS_OS_DIR)")
+    raise SystemExit(f"SenOS checkout not found at {ROOT} (set JAVIS_OS_DIR)")
 sys.path.insert(0, str(SERVER))
 
 STATE = tempfile.mkdtemp(prefix="javis-pancake-channel-")
-os.environ["JAVIS_STATE_DIR"] = STATE
+os.environ["SENOS_STATE_DIR"] = STATE
 
 fails = []
 
@@ -261,7 +261,7 @@ async def scenario():
         check("5. the reply went to Pancake as reply_inbox", sent and sent[-1][2] == {
             "action": "reply_inbox", "message": "Dạ em chào chị, shop còn hàng ạ"}, sent)
         n = await b.poll_once(cl)
-        check("5. Javis's own reply is not answered nor taken for staff", n == 0 and len(answers) == 1 and not events,
+        check("5. SenOS's own reply is not answered nor taken for staff", n == 0 and len(answers) == 1 and not events,
               (answers, events))
         add_msg(SHOP, "c1", {"id": "cus-1", "name": "Chị Hoa"}, "Dạ em chào chị, shop còn hàng ạ")
         await b.poll_once(cl)
@@ -380,7 +380,7 @@ bad = [k for k, v in m.NETWORK_LOGOS.items() if v.get("logo_svg") and not channe
 check("8. no logo is refused by the core's SVG filter", not bad, bad)
 check("8. every logo stays under the core's size cap", all(len(v.get("logo_svg") or "") <= 8000
                                                           for v in m.NETWORK_LOGOS.values()))
-if hasattr(channels, "_network_logos"):        # a Javis that reads NETWORK_LOGOS (javis-os#1999)
+if hasattr(channels, "_network_logos"):        # a SenOS that reads NETWORK_LOGOS (javis-os#1999)
     nl = {n["id"]: n for n in ({k["id"]: k for k in channels.cho_giao_dien()}.get("pancake") or {}).get("network_logos")}
     check("8. the inbox gets Shopee with its logo and TikTok Shop by name", nl.get("shopee", {}).get("logo_svg")
           and nl.get("tiktok_shop", {}).get("nhan") == "TikTok Shop" and nl.get("tokopedia", {}).get("logo_svg") == "",

@@ -4,7 +4,7 @@
 
 No network: a fake TikTok Shop on 127.0.0.1 stands in for the API, token and authorization hosts (JAVIS_TTS_*, loopback
 only). The fake checks every request's signature with the algorithm of TikTok Shop's docs, so a wrong signature fails
-here as it would on TikTok Shop. Checked through Javis's own routes and the transport:
+here as it would on TikTok Shop. Checked through SenOS's own routes and the transport:
 1. The channel loads with its logo, its declared form (App key, secret, Service ID, shop select) and no secret in a URL.
 2. Signing matches a hand-computed example; the webhook-info box shows the redirect address and the authorization link.
 3. Authorization: Load shops saves the app (secret encrypted on disk) and says what to do while no shop is authorized;
@@ -12,7 +12,7 @@ here as it would on TikTok Shop. Checked through Javis's own routes and the tran
    the shops (cipher) and stores the tokens encrypted; Load shops then lists the shop.
 4. An account is created through POST /channels/accounts; the account holds no secret.
 5. The poller: history is not answered; a buyer's text is answered once, signed, with the shop cipher; product and
-   order cards become context; Javis's own reply and the system's messages are ignored; a staff reply makes the bot step
+   order cards become context; SenOS's own reply and the system's messages are ignored; a staff reply makes the bot step
    aside; a restart answers nothing again; an expiring access token is refreshed and stored.
 6. Inbox replies (text, image upload), a revoked token stops the poller with a clear error, nothing leaks a secret.
 """
@@ -35,11 +35,11 @@ PACK = STORE / "packs" / "javis.tiktok-shop-chat"
 ROOT = Path(os.environ.get("JAVIS_OS_DIR") or (STORE.parent / "javis-os")).resolve()
 SERVER = ROOT / "server"
 if not (SERVER / "channels" / "__init__.py").is_file():
-    raise SystemExit(f"Javis OS checkout not found at {ROOT} (set JAVIS_OS_DIR)")
+    raise SystemExit(f"SenOS checkout not found at {ROOT} (set JAVIS_OS_DIR)")
 sys.path.insert(0, str(SERVER))
 
 STATE = tempfile.mkdtemp(prefix="javis-tts-channel-")
-os.environ["JAVIS_STATE_DIR"] = STATE
+os.environ["SENOS_STATE_DIR"] = STATE
 os.environ["JAVIS_ALLOWED_HOSTS"] = "javis.example.com"
 
 fails = []
@@ -201,7 +201,7 @@ check("3. the authorize link sends the owner to TikTok Shop with the service id 
       r.status_code == 302 and loc.startswith(BASE + "/open/authorize?service_id=" + SERVICE_ID) and "state=" in loc, loc)
 state = parse_qs(urlparse(loc).query).get("state", [""])[0]
 r = c.get("/ext/tiktok-shop-inbox/callback", params={"code": "CODE123", "state": "forged"})
-check("3. the callback refuses a state Javis did not make", r.status_code == 200 and "Shop Demo" not in r.text, r.text[:200])
+check("3. the callback refuses a state SenOS did not make", r.status_code == 200 and "Shop Demo" not in r.text, r.text[:200])
 r = c.get("/ext/tiktok-shop-inbox/callback", params={"code": "CODE123", "state": state})
 check("3. the callback exchanges the code and names the shop", r.status_code == 200 and "Shop Demo VN" in r.text,
       r.text[:300])
@@ -264,7 +264,7 @@ async def scenario():
         check("5. the reply went out as a TEXT message", DB["sent"] and DB["sent"][-1][1] == {
             "type": "TEXT", "content": json.dumps({"content": "Dạ shop còn hàng ạ"}, ensure_ascii=False)}, DB["sent"])
         await b.poll_once(cl)
-        check("5. Javis's own reply is neither answered nor staff", len(answers) == 1 and not events, (answers, events))
+        check("5. SenOS's own reply is neither answered nor staff", len(answers) == 1 and not events, (answers, events))
         add_msg("cv1", "BUYER", "PRODUCT_CARD", {"product_id": "1729"})
         add_msg("cv1", "SYSTEM", "NOTIFICATION", {"content": "hệ thống"})
         await b.poll_once(cl)

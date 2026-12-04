@@ -1,8 +1,8 @@
-# Xin quyền SellerChat của Shopee để Javis trả lời chat người mua
+# Xin quyền SellerChat của Shopee để SenOS trả lời chat người mua
 
 Muốn gói **Shopee: Chat với người mua** chạy, bạn cần một **app của riêng shop** trên Shopee Open
 Platform, app đó đã **lên Live**, và được Shopee **mở quyền SellerChat** (quyền đọc và trả lời chat
-của người mua). Khi xong, bạn có 2 thứ dán vào Javis:
+của người mua). Khi xong, bạn có 2 thứ dán vào SenOS:
 
 - **Live Partner ID** (một dãy số)
 - **Live Partner Key**
@@ -32,10 +32,10 @@ vào là chạy.
    trợ người bán.
 3. **Tài khoản shop (không phải tài khoản chính nhiều shop)** để đăng nhập lúc cấp quyền.
 4. **Một email** để tạo tài khoản nhà phát triển.
-5. **Javis mở được bằng địa chỉ https**, ví dụ `https://javis.tenmien.vn` (tên miền riêng hoặc
+5. **SenOS mở được bằng địa chỉ https**, ví dụ `https://javis.tenmien.vn` (tên miền riêng hoặc
    Cloudflare Tunnel). Địa chỉ `.ts.net` của Tailscale không dùng được.
 6. **Một tài khoản dùng thử để Shopee kiểm tra** (Shopee Việt Nam ghi rõ có thể xin tài khoản và mật
-   khẩu để xem hệ thống của bạn). Với Javis, chuẩn bị sẵn ảnh chụp và video, xem bước 4.
+   khẩu để xem hệ thống của bạn). Với SenOS, chuẩn bị sẵn ảnh chụp và video, xem bước 4.
 
 ## Bước 0. Hỏi Account Manager trước
 
@@ -64,24 +64,24 @@ kiện xin quyền SellerChat không, và cần gửi hồ sơ cho ai ạ?
 1. Vào **Console**, mục **App Management** (hoặc **App List**), bấm **Create App**.
 2. **App Category:** chọn **Seller In House System** (app dùng nội bộ cho shop của bạn, không bán
    cho người khác).
-3. **App Name:** ví dụ `Javis CSKH Shop ABC`. Điền mô tả ngắn: công cụ chăm sóc khách nội bộ.
+3. **App Name:** ví dụ `SenOS CSKH Shop ABC`. Điền mô tả ngắn: công cụ chăm sóc khách nội bộ.
 4. Bấm **Submit**. Shopee cấp ngay cặp khoá **Test** (Test Partner ID, Test Key) để thử trên môi
    trường thử nghiệm (sandbox).
 
-Lưu ý: **Javis chỉ dùng khoá Live**. Khoá Test chỉ chạy trên sandbox của Shopee, dán vào Javis sẽ báo
-lỗi. Bạn không cần thử gì trên sandbox cho Javis.
+Lưu ý: **SenOS chỉ dùng khoá Live**. Khoá Test chỉ chạy trên sandbox của Shopee, dán vào SenOS sẽ báo
+lỗi. Bạn không cần thử gì trên sandbox cho SenOS.
 
 ## Bước 3. Đặt Redirect URL Domain
 
 1. Mở app, bấm **Edit**.
 2. Ô **Live Redirect URL Domain** (và **Test Redirect URL Domain** nếu bắt buộc điền): dán tên miền
-   Javis của bạn. Cách lấy:
-   - Trong Javis, mở **Chatbot**, tab **Tài khoản bot**, bấm **Thêm tài khoản**, chọn **Shopee**.
+   SenOS của bạn. Cách lấy:
+   - Trong SenOS, mở **Chatbot**, tab **Tài khoản bot**, bấm **Thêm tài khoản**, chọn **Shopee**.
    - Form hiện dòng **Redirect URL Domain**, dạng `https://javis.tenmien.vn`. Chép nguyên dòng đó.
-   - Mở Javis bằng đúng tên miền https rồi mới chép. Mở bằng IP hay `localhost` thì sai.
-3. Nếu Console có ô **Push** (webhook): để trống. Javis tự hỏi Shopee vài giây một lần, không cần push.
+   - Mở SenOS bằng đúng tên miền https rồi mới chép. Mở bằng IP hay `localhost` thì sai.
+3. Nếu Console có ô **Push** (webhook): để trống. SenOS tự hỏi Shopee vài giây một lần, không cần push.
 4. Nếu Console đòi **IP whitelist** (danh sách IP được gọi API): điền IP công khai của máy chủ chạy
-   Javis. Không biết IP thì hỏi nơi bạn thuê máy chủ, hoặc mở trang báo IP trên chính máy chủ đó.
+   SenOS. Không biết IP thì hỏi nơi bạn thuê máy chủ, hoặc mở trang báo IP trên chính máy chủ đó.
 5. Lưu.
 
 ## Bước 4. Đưa app lên Live và xin SellerChat
@@ -92,7 +92,7 @@ lỗi. Bạn không cần thử gì trên sandbox cho Javis.
 3. Gửi yêu cầu mở **SellerChat** cho app, theo đường AM chỉ ở bước 0 (qua AM, hoặc mở yêu cầu hỗ trợ
    trong Console). Kèm:
    - **Partner ID** của app, **tên shop** và **Shop ID**.
-   - **2 đến 4 ảnh chụp** Javis: trang **Chatbot**, tab **Hòm thư bot** có khung chat, và tab **Tạo
+   - **2 đến 4 ảnh chụp** SenOS: trang **Chatbot**, tab **Hòm thư bot** có khung chat, và tab **Tạo
      chatbot** với cài đặt bot. Nếu được, một **video 1 đến 2 phút**: tin khách tới, bot trả lời,
      nhân viên vào trả lời tay.
    - **Số cuộc chat ước tính mỗi ngày**.
@@ -123,16 +123,16 @@ Expected volume: about [number] conversations per day.
 4. Khi app lên Live, mở app trong Console, chép **Live Partner ID** và **Live Partner Key**.
 
 **Partner Key giống như mật khẩu.** Đừng gửi qua chat, đừng dán lên trang web lạ. Chỉ dán vào form của
-Javis: Javis mã hoá rồi mới lưu, và chỉ gửi nó tới Shopee.
+SenOS: SenOS mã hoá rồi mới lưu, và chỉ gửi nó tới Shopee.
 
-## Bước 5. Nối app vào Javis
+## Bước 5. Nối app vào SenOS
 
 Khi Shopee đã mở SellerChat:
 
-1. Cài gói **Shopee: Chat với người mua** ở Javis Store (nếu chưa cài).
+1. Cài gói **Shopee: Chat với người mua** ở Kho SenOS (nếu chưa cài).
 2. Mở **Chatbot**, tab **Tài khoản bot**, bấm **Thêm tài khoản**, chọn **Shopee**.
-3. Dán **Live Partner ID** và **Live Partner Key**. Bấm **Tải shop** một lần để Javis lưu app (lần
-   này Javis báo "chưa có shop nào cấp quyền" là bình thường).
+3. Dán **Live Partner ID** và **Live Partner Key**. Bấm **Tải shop** một lần để SenOS lưu app (lần
+   này SenOS báo "chưa có shop nào cấp quyền" là bình thường).
 4. Mở **Link cấp quyền** trên form, đăng nhập bằng **tài khoản shop**, chọn thời hạn cấp quyền (nên
    chọn dài nhất, tối đa 1 năm), bấm đồng ý. Trang báo "Đã cấp quyền" là xong.
 5. Quay lại form, bấm **Tải shop**, chọn shop, lưu.
@@ -145,21 +145,21 @@ Xem thêm các lưu ý khi chạy (luật sàn, nhân viên trả lời, ảnh, 
 
 - **Cấp quyền shop:** tối đa **1 năm** (người bán chọn lúc cấp quyền). Xem ngày hết hạn trong Kênh
   Người Bán, phần quản lý ứng dụng đối tác đã cấp quyền. Gần hết hạn thì mở lại Link cấp quyền.
-- **Javis tắt quá 30 ngày** liên tục: token làm mới hết hạn, phải mở lại Link cấp quyền. Javis chạy
+- **SenOS tắt quá 30 ngày** liên tục: token làm mới hết hạn, phải mở lại Link cấp quyền. SenOS chạy
   bình thường thì tự làm mới mỗi 4 giờ, bạn không phải làm gì.
 
 ## Gặp lỗi thì xem ở đây
 
-- **Javis báo "App chưa được Shopee mở quyền SellerChat"** (kèm lỗi `error_permission`): Shopee chưa
+- **SenOS báo "App chưa được Shopee mở quyền SellerChat"** (kèm lỗi `error_permission`): Shopee chưa
   mở SellerChat cho app. Quay lại bước 4, hỏi AM.
-- **Javis báo "Shop này chưa được cấp quyền cho app":** chưa mở Link cấp quyền, hoặc đăng nhập nhầm
+- **SenOS báo "Shop này chưa được cấp quyền cho app":** chưa mở Link cấp quyền, hoặc đăng nhập nhầm
   shop. Mở lại link bằng đúng tài khoản shop.
-- **Javis báo "Shopee không trả mã shop":** bạn đã đăng nhập bằng **tài khoản chính quản lý nhiều
+- **SenOS báo "Shopee không trả mã shop":** bạn đã đăng nhập bằng **tài khoản chính quản lý nhiều
   shop** (main account). Mở lại Link cấp quyền, đăng nhập bằng tài khoản của từng shop.
-- **Javis báo "Partner ID hoặc shop không hợp lệ (phải là dãy số)":** dán nhầm chỗ, hoặc có khoảng
+- **SenOS báo "Partner ID hoặc shop không hợp lệ (phải là dãy số)":** dán nhầm chỗ, hoặc có khoảng
   trắng thừa. Partner ID chỉ gồm chữ số.
 - **Trang cấp quyền của Shopee báo lỗi tên miền chuyển hướng:** Live Redirect URL Domain của app khác
-  tên miền Javis đang dùng. Chép lại đúng dòng trên form, dán vào app, lưu, thử lại.
+  tên miền SenOS đang dùng. Chép lại đúng dòng trên form, dán vào app, lưu, thử lại.
 - **Báo sai chữ ký (Wrong sign) hoặc sai Partner:** thường do dán khoá **Test** thay vì **Live**, hoặc
   dán Partner Key của app khác. Dán lại đúng cặp Live.
 - **Trang "Link cấp quyền đã hết hạn":** link chỉ dùng được một lần và trong 30 phút. Mở lại link mới
@@ -168,10 +168,10 @@ Xem thêm các lưu ý khi chạy (luật sàn, nhân viên trả lời, ảnh, 
 ## Không xin được quyền thì sao
 
 - **Dùng gói Pancake hội thoại:** Pancake đã có sẵn quyền chat Shopee. Bạn nối shop vào Pancake, rồi
-  dán token của page vào Javis là chạy, không cần xin quyền gì (xem
+  dán token của page vào SenOS là chạy, không cần xin quyền gì (xem
   [hướng dẫn Pancake](pancake-inbox.md)).
 - Nếu sau này Shopee mở SellerChat cho app của bạn, chuyển sang đường thẳng thì nhớ **tắt tài khoản
-  Pancake của shop đó** trong Javis, kẻo khách nhắn một lần bị trả lời hai lần.
+  Pancake của shop đó** trong SenOS, kẻo khách nhắn một lần bị trả lời hai lần.
 
 ## Nguồn
 

@@ -1,12 +1,12 @@
-"""Shopee inbox channel: buyers' chats with one Shopee shop land in the Javis inbox, and a Javis bot answers them,
+"""Shopee inbox channel: buyers' chats with one Shopee shop land in the SenOS inbox, and a SenOS bot answers them,
 straight through Shopee Open Platform v2 (SellerChat), with no third party in between.
 
 What the shop needs: an app on Shopee Open Platform that Shopee has opened the SellerChat API to (Shopee only opens it to
-apps it approves, on request), and the shop's owner authorizing that app once. Javis then holds the shop's tokens
-(encrypted with Javis's own key) and refreshes them by itself: an access token lasts 4 hours, a refresh token 30 days
+apps it approves, on request), and the shop's owner authorizing that app once. SenOS then holds the shop's tokens
+(encrypted with SenOS's own key) and refreshes them by itself: an access token lasts 4 hours, a refresh token 30 days
 and is replaced at each refresh. One authorized shop is one channel account.
 
-How messages arrive: Javis ASKS Shopee every few seconds for the shop's conversations and reads the new messages of each
+How messages arrive: SenOS ASKS Shopee every few seconds for the shop's conversations and reads the new messages of each
 chat whose latest message changed. Shopee's push needs a public https address registered on the app; polling needs
 neither.
 
@@ -112,9 +112,9 @@ TOKEN_FORM = {
                   "en": "Shopee Open Platform, App Management, your app: the Live Partner ID (a number)."}},
         {"key": "partner_key", "type": "password",
          "label": {"vi": "Partner key", "en": "Partner key"},
-         "hint": {"vi": "Live Partner Key, cùng chỗ với Partner ID. Javis mã hoá rồi mới lưu, không gửi đi đâu ngoài "
+         "hint": {"vi": "Live Partner Key, cùng chỗ với Partner ID. SenOS mã hoá rồi mới lưu, không gửi đi đâu ngoài "
                         "Shopee.",
-                  "en": "The Live Partner Key, next to the Partner ID. Javis encrypts it before storing and sends it "
+                  "en": "The Live Partner Key, next to the Partner ID. SenOS encrypts it before storing and sends it "
                         "nowhere but Shopee."}},
         {"key": "shop_id", "type": "select", "required": True, "initial": "external_id",
          "label": {"vi": "Shop", "en": "Shop"},
@@ -566,7 +566,7 @@ def chunks(text: str, size: int = MAX_TEXT) -> list:
     return out
 
 
-# What Javis sent through any transport or the inbox, so the poller does not take it for a staff reply: message ids
+# What SenOS sent through any transport or the inbox, so the poller does not take it for a staff reply: message ids
 # from Shopee's answers, and the texts for a while in case a listed id differs from the one the send returned.
 _SENT: dict = {}
 _SENT_TEXTS: dict = {}

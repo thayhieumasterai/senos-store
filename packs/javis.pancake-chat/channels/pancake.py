@@ -1,11 +1,11 @@
-"""Pancake inbox channel: the chats of one Pancake page (pages.fm) land in the Javis inbox, and a Javis bot answers them.
+"""Pancake inbox channel: the chats of one Pancake page (pages.fm) land in the SenOS inbox, and a SenOS bot answers them.
 
 Why Pancake. Pancake already joins Shopee, TikTok Shop, Lazada, TikTok, LINE and more into one inbox for Vietnamese
 shops, through each marketplace's official seller API. Those marketplaces do not open chat to small apps (Shopee's
 seller chat API and TikTok Shop's customer service API both need an approved partner app), so going through the shop's
 own Pancake account is the practical way in. One page in Pancake is one channel account here.
 
-How messages arrive: Javis ASKS Pancake every few seconds (the conversation list, then the new messages of each chat
+How messages arrive: SenOS ASKS Pancake every few seconds (the conversation list, then the new messages of each chat
 that changed). Pancake also offers webhooks, but each page with webhooks takes one more paid connection slot of the
 Pancake plan and needs a public https address; polling needs neither, so it works on a home machine too.
 
@@ -67,7 +67,7 @@ MAX_MARKS = 600             # chats whose last-read time is remembered
 MAX_TEXT = 1800             # characters per message sent; a longer answer goes out as several
 MAX_FILE_MB = 25            # Pancake takes up to 30 MB on Shopee, less elsewhere
 MAX_DOWNLOAD_MB = 20
-SENT_MEMORY_S = 900         # how long a text Javis sent is recognised when it comes back in the chat
+SENT_MEMORY_S = 900         # how long a text SenOS sent is recognised when it comes back in the chat
 
 _PAGE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_:.\-]{0,99}$")
 
@@ -98,7 +98,7 @@ PUBLIC_META = ("network", "page_id")
 
 def _load_network_logos() -> dict:
     """Logos and names of the networks this channel reaches (`network_logos.json` next to this file), which the inbox
-    draws on each chat once Javis reads `NETWORK_LOGOS` (blogminhquy/javis-os#1999); an older Javis ignores the
+    draws on each chat once SenOS reads `NETWORK_LOGOS` (thayhieumasterai/senos-os#1999); an older SenOS ignores the
     attribute. A missing or broken file only costs the logos."""
     try:
         d = json.loads(Path(__file__).with_name("network_logos.json").read_text(encoding="utf-8"))
@@ -386,7 +386,7 @@ def _data_dir() -> Path:
     return d
 
 
-# What Javis sent through ANY Pancake transport or the inbox, so the poller does not take it for a staff reply:
+# What SenOS sent through ANY Pancake transport or the inbox, so the poller does not take it for a staff reply:
 # message ids from Pancake's answers, and the texts themselves for a while (in case an id comes back different).
 _SENT_IDS: dict = {}
 _SENT_TEXTS: dict = {}
@@ -584,7 +584,7 @@ class PancakeBot(HangLuot):
 
     def _who(self, m: dict, cust_id: str, chat: str) -> str:
         """customer | staff | javis | automatic: who wrote this message. Anything the page side wrote is never
-        answered: Javis's own replies, a staff member's (the bot steps aside), and the page's automatic messages."""
+        answered: SenOS's own replies, a staff member's (the bot steps aside), and the page's automatic messages."""
         f = m.get("from") if isinstance(m.get("from"), dict) else {}
         mid = str(m.get("id") or "")
         if mid and mid in _SENT_IDS:
@@ -842,7 +842,7 @@ Transport = PancakeBot
 
 
 async def gui(tk: dict, chat_id: str, text: str, chat_type: str = "private"):
-    """Send one text from the inbox (the owner, or Javis's inbox_reply tool). `(ok, error)`."""
+    """Send one text from the inbox (the owner, or SenOS's inbox_reply tool). `(ok, error)`."""
     token = str(tk.get("token") or "").strip()
     if not token:
         return False, localefmt.chu("tài khoản Pancake này chưa có thông tin đăng nhập",

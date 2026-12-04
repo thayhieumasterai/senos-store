@@ -69,13 +69,13 @@ ngay. SenOS để mặc định Chỉ đọc; hãy nâng quyền khi bạn đã 
 ## Cho bot trả lời tin nhắn TikTok, WeChat, LINE... (từ gói 1.1.0)
 
 Gói Zernio còn mang một **kênh Hộp thư**: tin nhắn của các tài khoản đã nối trong Zernio vào thẳng
-Hộp thư của Javis, bot Javis trả lời khách, bạn trả lời tay ngay trong Hộp thư khi cần. Hợp nhất
-với những mạng Javis chưa có kênh riêng: **TikTok, LINE, X, Bluesky, Reddit, iMessage, SMS**.
+Hộp thư của SenOS, bot SenOS trả lời khách, bạn trả lời tay ngay trong Hộp thư khi cần. Hợp nhất
+với những mạng SenOS chưa có kênh riêng: **TikTok, LINE, X, Bluesky, Reddit, iMessage, SMS**.
 
-Javis tự hỏi Zernio vài giây một lần, nên **không cần tên miền, không cần webhook**. Cần Javis
+SenOS tự hỏi Zernio vài giây một lần, nên **không cần tên miền, không cần webhook**. Cần SenOS
 0.675.1 trở lên.
 
-1. Trong Javis, mở trang **Chatbot**, tab **Tài khoản bot**, bấm **Thêm tài khoản**, chọn **Zernio**.
+1. Trong SenOS, mở trang **Chatbot**, tab **Tài khoản bot**, bấm **Thêm tài khoản**, chọn **Zernio**.
 2. Ô **Kết nối Zernio** tự chọn kết nối Zernio đã có ở trang Kết nối (Bước 3), nên không phải dán lại API key.
    Chưa nối thì bấm **Mở Kết nối** để nối một lần, hoặc chọn **Không dùng** rồi dán API key riêng. Chọn tài
    khoản cần nối trong ô **Tài khoản** (bấm **Tải tài khoản** nếu danh sách chưa hiện).
@@ -87,13 +87,13 @@ Javis tự hỏi Zernio vài giây một lần, nên **không cần tên miền,
   sang Business trong app TikTok là miễn phí). Chỉ trả lời được người **nhắn trước**, tối đa **10
   tin trong 48 giờ** kể từ tin cuối của khách, nên bot gửi mỗi câu trả lời thành một tin.
 - **WeChat:** Zernio chỉ nối **WeChat Official Account đã xác minh**, không nối WeChat cá nhân.
-  Javis cũng có sẵn kênh WeChat riêng; nối cả hai thì form sẽ cảnh báo để khách không bị trả lời
+  SenOS cũng có sẵn kênh WeChat riêng; nối cả hai thì form sẽ cảnh báo để khách không bị trả lời
   hai lần.
-- **Facebook, Instagram, Telegram, WhatsApp, Slack** đã có kênh riêng trong Javis, nên form cũng
+- **Facebook, Instagram, Telegram, WhatsApp, Slack** đã có kênh riêng trong SenOS, nên form cũng
   cảnh báo trước khi nối lại qua Zernio.
 - **Gửi tin cần workspace Zernio bật thanh toán.** Mỗi tháng 10.000 tin gửi đi được miễn phí, sau
   đó 1 USD cho 10.000 tin. Đọc tin thì không tính phí.
-- Workspace miễn phí của Zernio được gọi API 60 lần mỗi phút, nên Javis mặc định hỏi 15 giây một
+- Workspace miễn phí của Zernio được gọi API 60 lần mỗi phút, nên SenOS mặc định hỏi 15 giây một
   lần. Muốn nhanh hơn hay chậm hơn thì chỉnh trong cài đặt của tài khoản kênh.
 
 ## Câu hỏi thường gặp

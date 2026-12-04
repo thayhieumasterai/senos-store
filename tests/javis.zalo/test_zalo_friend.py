@@ -130,7 +130,7 @@ check("tìm bạn theo tên: trả user_id, tên và mức khớp từng ngườ
       r["count"] == 2 and r["friends"][0] == {"user_id": "501", "name": "Lan Anh", "match": "words"}, r)
 check("hai người cùng trọn chữ 'Lan': không ai được chọn sẵn, bảo hỏi lại", r["best"] is None and "Hỏi lại" in r["note"], r)
 
-# Issue #2061 của Javis OS: một mẩu tên không bao giờ đứng trên người trùng trọn chữ, và không bao giờ được chọn sẵn.
+# Issue #2061 của SenOS: một mẩu tên không bao giờ đứng trên người trùng trọn chữ, và không bao giờ được chọn sẵn.
 fake_world(out=json.dumps([{"userId": "511", "displayName": "Quỳnh"},
                            {"userId": "512", "displayName": "Nguyễn Minh Quý"},
                            {"userId": "513", "displayName": "Lan", "zaloName": "Quý Lan"}]))

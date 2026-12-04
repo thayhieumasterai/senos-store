@@ -1,16 +1,16 @@
-"""The Zernio inbox channel of javis.zernio (channels/zernio.py + plugins/zernio-inbox), on a real Javis OS.
+"""The Zernio inbox channel of javis.zernio (channels/zernio.py + plugins/zernio-inbox), on a real SenOS.
 
     JAVIS_OS_DIR=../javis-os python tests/javis.zernio/test_zernio_channel.py
 
 No network: a fake Zernio API on 127.0.0.1 stands in for zernio.com (JAVIS_ZERNIO_API, loopback only). The pack is
-copied into a temporary state dir and consented like the installer does, then checked through Javis's own routes and
+copied into a temporary state dir and consented like the installer does, then checked through SenOS's own routes and
 the transport itself:
 1. The channel loads from the pack, with its logo and its declared form (API key + account select with network).
 2. The plugin lists only accounts with direct messages, X named "x", and never echoes the key on a refusal.
 3. Accounts through POST /channels/accounts: a TikTok account, a WeChat one needs the duplicate acknowledgement
    (WeChat has a core channel), an edit with an empty key keeps the saved key, an edit cannot repoint.
 4. The poller over the change feed: history is not answered, a new message is answered once and as one message,
-   Javis's own API send is ignored, a person on the shop's side (Zernio inbox or the phone) makes the bot step aside,
+   SenOS's own API send is ignored, a person on the shop's side (Zernio inbox or the phone) makes the bot step aside,
    broadcasts and standby messages are ignored, a chat the feed returns again unchanged is not read again, a burst of
    20 chats is read over two looks without loss, and a restart neither answers again nor misses the next message.
 5. Replying from the inbox (gui, send_file multipart), a revoked key stops the poller with a clear error.
@@ -36,11 +36,11 @@ PACK = STORE / "packs" / "javis.zernio"
 ROOT = Path(os.environ.get("JAVIS_OS_DIR") or (STORE.parent / "javis-os")).resolve()
 SERVER = ROOT / "server"
 if not (SERVER / "channels" / "__init__.py").is_file():
-    raise SystemExit(f"Javis OS checkout not found at {ROOT} (set JAVIS_OS_DIR)")
+    raise SystemExit(f"SenOS checkout not found at {ROOT} (set JAVIS_OS_DIR)")
 sys.path.insert(0, str(SERVER))
 
 STATE = tempfile.mkdtemp(prefix="javis-zernio-channel-")
-os.environ["JAVIS_STATE_DIR"] = STATE
+os.environ["SENOS_STATE_DIR"] = STATE
 
 fails = []
 
@@ -167,7 +167,7 @@ con = fields[0] if fields else {}
 check("1. the connection select lists Connections-page connections and hides the key box",
       (con.get("options") or {}).get("url") == "/ext/zernio-inbox/connections" and con["options"].get("auto_single")
       and fields[1].get("hidden_when") == "connection_id" and fields[1].get("required_unless") == "connection_id", con)
-if "open_connections" in (con.get("options") or {}):     # a Javis that draws the Open Connections button
+if "open_connections" in (con.get("options") or {}):     # a SenOS that draws the Open Connections button
     check("1. ...with the Open Connections button", con["options"]["open_connections"] is True, con)
 sel = fields[2] if len(fields) > 2 else {}
 check("1. the select loads from the plugin with the connection or the key and carries the network",
@@ -257,7 +257,7 @@ async def scenario():
         reads = sum(1 for x in DB["calls"] if x[1].endswith("/cv1/messages") and x[0] == "GET")
         await b.poll_once(cl)
         reads2 = sum(1 for x in DB["calls"] if x[1].endswith("/cv1/messages") and x[0] == "GET")
-        check("4. Javis's own send is neither answered nor taken for staff", len(answers) == 1 and not events,
+        check("4. SenOS's own send is neither answered nor taken for staff", len(answers) == 1 and not events,
               (answers, events))
         await b.poll_once(cl)
         reads3 = sum(1 for x in DB["calls"] if x[1].endswith("/cv1/messages") and x[0] == "GET")
@@ -340,7 +340,7 @@ bad = [k for k, v in m.NETWORK_LOGOS.items() if v.get("logo_svg") and not channe
 check("6. no logo is refused by the core's SVG filter", not bad, bad)
 check("6. every logo stays under the core's size cap", all(len(v.get("logo_svg") or "") <= 8000
                                                           for v in m.NETWORK_LOGOS.values()))
-if hasattr(channels, "_network_logos"):        # a Javis that reads NETWORK_LOGOS (javis-os#1999)
+if hasattr(channels, "_network_logos"):        # a SenOS that reads NETWORK_LOGOS (javis-os#1999)
     nl = {n["id"]: n for n in ({k["id"]: k for k in channels.cho_giao_dien()}.get("zernio") or {}).get("network_logos")}
     check("6. the inbox gets LINE with its logo and SMS by name", nl.get("line", {}).get("logo_svg")
           and nl.get("sms", {}).get("nhan") == "SMS", sorted(nl))

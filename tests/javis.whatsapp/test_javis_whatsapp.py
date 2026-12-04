@@ -1,4 +1,4 @@
-"""The javis.whatsapp pack and its CLI (mcp-nguon/javis-whatsapp), on a real Javis OS.
+"""The javis.whatsapp pack and its CLI (mcp-nguon/javis-whatsapp), on a real SenOS.
 
     JAVIS_OS_DIR=../javis-os python tests/javis.whatsapp/test_javis_whatsapp.py
 
@@ -7,7 +7,7 @@ No WhatsApp connection anywhere. Checks:
    CLI really has (send is danger, mark read is write, the rest read), every Vietnamese warning has its English
    counterpart, and the risk line is short enough to stand outside the (i) button.
 2. The CLI package: one dependency at an exact version, npm-shrinkwrap.json inside the package and current.
-3. On Javis OS with the QR gate (server/qr_login.py, 0.681.0): the pack, copied into a temporary state dir and
+3. On SenOS with the QR gate (server/qr_login.py, 0.681.0): the pack, copied into a temporary state dir and
    consented like the installer does, loads its connector, starts read-only, and the dashboard gets the warnings.
 4. When npm can reach the registry: the locked tree installs with `npm ci`, the CLI's own tests pass (store, message
    text, sending brakes, on fake messages and a fake socket), and the MCP answers initialize and tools/list.
@@ -77,12 +77,12 @@ with tarfile.open(STORE / "mcp" / f"javis-whatsapp-{nguon['phien_ban']}.tgz") as
 check("the packed file carries the shrinkwrap and the CLI", {"package/npm-shrinkwrap.json", "package/cli.mjs"} <= names, names)
 check("tests are not shipped to users", not [n for n in names if "/test/" in n])
 
-# ---- 3. on Javis OS ------------------------------------------------------------------------------------------------
+# ---- 3. on SenOS ------------------------------------------------------------------------------------------------
 if not (SERVER / "qr_login.py").is_file():
-    print(f"skip Javis OS part: {ROOT} has no QR gate (server/qr_login.py, Javis OS 0.681.0)")
+    print(f"skip SenOS part: {ROOT} has no QR gate (server/qr_login.py, SenOS 0.681.0)")
 else:
     STATE = tempfile.mkdtemp(prefix="javis-whatsapp-pack-")
-    os.environ["JAVIS_STATE_DIR"] = STATE
+    os.environ["SENOS_STATE_DIR"] = STATE
     sys.path.insert(0, str(SERVER))
     import localefmt  # noqa: E402
     import mcp_catalog  # noqa: E402
@@ -100,7 +100,7 @@ else:
                             encoding="utf-8")
     packs.invalidate()
     rec = next((p for p in packs._quet()[0] if p["id"] == "javis.whatsapp"), {})
-    check("Javis loads the pack without errors", rec.get("ok") and not rec.get("error"), rec.get("error"))
+    check("SenOS loads the pack without errors", rec.get("ok") and not rec.get("error"), rec.get("error"))
     c = mcp_catalog.get("whatsapp-personal")
     check("the connector is in the catalog, read-only", c is not None and c.get("default_perm") == "readonly")
     ui = {x["id"]: x for x in mcp_catalog.public_catalog()}.get("whatsapp-personal") or {}

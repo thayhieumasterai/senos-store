@@ -1,11 +1,11 @@
-"""TikTok Shop inbox channel: buyers' chats with one TikTok Shop land in the Javis inbox, and a Javis bot answers them,
+"""TikTok Shop inbox channel: buyers' chats with one TikTok Shop land in the SenOS inbox, and a SenOS bot answers them,
 straight through TikTok Shop's Partner API (customer service), with no third party in between.
 
 What the shop needs: an app on TikTok Shop Partner Center with the Customer Service scope approved by TikTok Shop, and
-the shop's owner authorizing that app once. Javis then holds the shop's tokens (encrypted with Javis's own key) and
+the shop's owner authorizing that app once. SenOS then holds the shop's tokens (encrypted with SenOS's own key) and
 refreshes them by itself. One authorized shop is one channel account.
 
-How messages arrive: Javis ASKS TikTok Shop every few seconds for the shop's conversations and reads the new messages of
+How messages arrive: SenOS ASKS TikTok Shop every few seconds for the shop's conversations and reads the new messages of
 each chat whose latest message changed. TikTok Shop's webhooks need a public https address and a partner app subscribed
 to them; polling needs neither.
 
@@ -106,8 +106,8 @@ TOKEN_FORM = {
                   "en": "TikTok Shop Partner Center, App & Service, your app, Basic Information."}},
         {"key": "app_secret", "type": "password",
          "label": {"vi": "App secret", "en": "App secret"},
-         "hint": {"vi": "Cùng chỗ với App key. Javis mã hoá rồi mới lưu, không gửi đi đâu ngoài TikTok Shop.",
-                  "en": "Next to the App key. Javis encrypts it before storing and sends it nowhere but TikTok Shop."}},
+         "hint": {"vi": "Cùng chỗ với App key. SenOS mã hoá rồi mới lưu, không gửi đi đâu ngoài TikTok Shop.",
+                  "en": "Next to the App key. SenOS encrypts it before storing and sends it nowhere but TikTok Shop."}},
         {"key": "service_id", "type": "text",
          "label": {"vi": "Service ID", "en": "Service ID"},
          "hint": {"vi": "Cũng trong trang app trên Partner Center, dùng để tạo Link cấp quyền.",
@@ -542,7 +542,7 @@ def chunks(text: str, size: int = MAX_TEXT) -> list:
     return out
 
 
-# What Javis sent through any transport or the inbox, so the poller does not take it for a staff reply: message ids
+# What SenOS sent through any transport or the inbox, so the poller does not take it for a staff reply: message ids
 # from TikTok Shop's answers, and the texts for a while in case a listed id differs from the one the send returned.
 _SENT: dict = {}
 _SENT_TEXTS: dict = {}

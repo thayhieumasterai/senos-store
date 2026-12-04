@@ -19,7 +19,7 @@ Gói 1.4.0 (chủ dự án 26/10/2026: "thêm vào để javis có quyền đổ
 không được báo và tên Zalo của họ không đổi, nên hai tool đổi tên ở mức `safe` chứ không phải `full`: không gửi gì cho ai, và bỏ đi
 là về tên cũ.
 
-Gói 2.0.2 (issue #2061 của Javis OS, 01/12/2026: một tin riêng đi tới người chỉ CHỨA cái tên chủ đưa): mỗi người tìm theo tên
+Gói 2.0.2 (issue #2061 của SenOS, 01/12/2026: một tin riêng đi tới người chỉ CHỨA cái tên chủ đưa): mỗi người tìm theo tên
 có `match` (exact: trùng cả tên, words: trùng trọn chữ như tên gọi, partial: chỉ một mẩu chữ như "Quy" trong "Quỳnh"), xếp từ
 khớp nhất, và `best` là người duy nhất được nhắn mà không phải hỏi lại. Không có ai như vậy thì `best` rỗng và `note` bảo hỏi lại.
 

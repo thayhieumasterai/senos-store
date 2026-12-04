@@ -7,7 +7,7 @@ description_en: "Goes with the TikTok Shop inbox channel. Opens the Authorizatio
 author: Javis
 enabled: true
 # No tool and no hook. Routes: POST shops and GET authorize (owner only), GET callback (public: TikTok Shop sends the
-# owner's browser back there; it only accepts a one-use state Javis made in authorize).
+# owner's browser back there; it only accepts a one-use state SenOS made in authorize).
 min_mode: readonly
 tools: []
 hooks: []

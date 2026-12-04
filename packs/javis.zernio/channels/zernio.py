@@ -1,12 +1,12 @@
 """Zernio inbox channel: direct messages of one account connected in Zernio (TikTok, WeChat, LINE, X, Telegram...)
-land in the Javis inbox, and a Javis bot answers them.
+land in the SenOS inbox, and a SenOS bot answers them.
 
-Why Zernio. Some networks Javis has no channel for (TikTok DMs, LINE, X, Bluesky, Reddit, iMessage, RCS...) are
+Why Zernio. Some networks SenOS has no channel for (TikTok DMs, LINE, X, Bluesky, Reddit, iMessage, RCS...) are
 reachable through Zernio, which holds the approved platform apps. One Zernio account is one channel account here.
-Networks Javis already answers itself (Facebook and Instagram through Messenger, WeChat, Telegram, WhatsApp, Slack) are
+Networks SenOS already answers itself (Facebook and Instagram through Messenger, WeChat, Telegram, WhatsApp, Slack) are
 offered too, but the account form warns first: the same customer would otherwise be answered twice.
 
-How messages arrive: Javis ASKS Zernio every few seconds through its change feed (`GET /v1/inbox/conversations` with
+How messages arrive: SenOS ASKS Zernio every few seconds through its change feed (`GET /v1/inbox/conversations` with
 `updatedSince`, Zernio's documented incremental sync), then reads the newest messages of each chat that changed. No
 webhook and no public address are needed, so it works on a home machine too.
 
@@ -52,7 +52,7 @@ PLUGIN_SLUG = "zernio-inbox"      # the pack's plugin: the account list of the f
 CONNECTOR = "zernio"              # the pack's Connections-page connector (connectors/zernio.json): its key is reused
 KEY_TTL = 10                      # seconds a connection's key is kept in memory between two reads
 
-# Zernio platform -> the network name Javis uses for logos and filters. Only platforms with direct messages in
+# Zernio platform -> the network name SenOS uses for logos and filters. Only platforms with direct messages in
 # Zernio's inbox are offered on the form.
 PLATFORM_NETWORK = {
     "tiktok": "tiktok", "wechat": "wechat", "line": "line", "twitter": "x", "instagram": "instagram",
@@ -85,13 +85,13 @@ SPEC = KenhSpec(
     id=CHANNEL, nhan="Zernio", kind="bot", mau="#EF3B1C",
     lay_token=("Chọn kết nối Zernio đã có ở trang Kết nối, hoặc dán API key tạo ở zernio.com (Settings, API Keys). "
                "Rồi chọn tài khoản TikTok, WeChat, LINE... cần nối."),
-    tom_tat=("Tin nhắn TikTok, WeChat, LINE, X... qua Zernio, cho những mạng Javis chưa có kênh riêng. Mỗi tài khoản "
+    tom_tat=("Tin nhắn TikTok, WeChat, LINE, X... qua Zernio, cho những mạng SenOS chưa có kênh riêng. Mỗi tài khoản "
              "Zernio một tài khoản, chỉ chat riêng."),
     nang_luc={"nhom": False, "gui_chu": True, "gui_file": True},
     en={
         "lay_token": ("Pick the Zernio connection already on the Connections page, or paste an API key made on "
                       "zernio.com (Settings, API Keys). Then pick the TikTok, WeChat, LINE... account to connect."),
-        "tom_tat": ("TikTok, WeChat, LINE, X... messages through Zernio, for networks Javis has no channel of its own "
+        "tom_tat": ("TikTok, WeChat, LINE, X... messages through Zernio, for networks SenOS has no channel of its own "
                     "for. One Zernio account per account, private chats only."),
     },
     logo_svg=('<rect width="24" height="24" rx="5.5" fill="#EF3B1C"/>'
@@ -105,7 +105,7 @@ PUBLIC_META = ("network", "platform", "username", "connection_id")
 
 def _load_network_logos() -> dict:
     """Logos and names of the networks this channel reaches (`network_logos.json` next to this file), which the inbox
-    draws on each chat once Javis reads `NETWORK_LOGOS` (blogminhquy/javis-os#1999); an older Javis ignores the
+    draws on each chat once SenOS reads `NETWORK_LOGOS` (thayhieumasterai/senos-os#1999); an older SenOS ignores the
     attribute. A missing or broken file only costs the logos."""
     try:
         d = json.loads(Path(__file__).with_name("network_logos.json").read_text(encoding="utf-8"))
@@ -132,10 +132,10 @@ TOKEN_FORM = {
         {"key": "api_key", "type": "password", "required_unless": "connection_id", "hidden_when": "connection_id",
          "label": {"vi": "API key của Zernio", "en": "Zernio API key"},
          "hint": {"vi": "zernio.com, Settings, API Keys, tạo khoá mới. Khoá đọc được mọi tài khoản đã nối ở Zernio; "
-                        "Javis chỉ dùng tài khoản bạn chọn bên dưới. Muốn gửi tin, workspace Zernio phải bật thanh toán "
+                        "SenOS chỉ dùng tài khoản bạn chọn bên dưới. Muốn gửi tin, workspace Zernio phải bật thanh toán "
                         "(10.000 tin gửi mỗi tháng miễn phí).",
                   "en": "zernio.com, Settings, API Keys, create a key. It reads every account connected in Zernio; "
-                        "Javis only uses the one you pick below. To send messages the Zernio workspace needs billing "
+                        "SenOS only uses the one you pick below. To send messages the Zernio workspace needs billing "
                         "set up (10,000 sent messages a month are free)."}},
         {"key": "account_id", "type": "select", "required": True, "initial": "external_id",
          "label": {"vi": "Tài khoản", "en": "Account"},
@@ -302,7 +302,7 @@ _WHY = {
                                                                       "cannot send yet"),
     403: ("Zernio không cho gửi (ngoài khung trả lời của nền tảng, hoặc hết lượt tin miễn phí)",
           "Zernio refused to send (outside the platform's reply window, or out of free messages)"),
-    429: ("Zernio đang giới hạn số lần gọi, Javis sẽ thử lại sau", "Zernio is rate limiting, Javis retries later"),
+    429: ("Zernio đang giới hạn số lần gọi, SenOS sẽ thử lại sau", "Zernio is rate limiting, SenOS retries later"),
 }
 
 

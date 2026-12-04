@@ -57,8 +57,8 @@ Vũ thì coi như khách có thể nghe thấy.
 ### 3. Cho Vũ vào ca trực
 
 Vào trang **Chatbot**, bấm **Bot mới**, chọn kênh **Zalo** hoặc **Telegram**, chọn **Linh Hồn
-Javis Vũ** làm Agent. Cứ để mức quyền **Chỉ đọc** cho lần đầu. Chi tiết từng bước ở
-[tài liệu Chatbot của Javis](https://git.javisos.com/javis-os/blob/docs/25-chatbot.md).
+SenOS Vũ** làm Agent. Cứ để mức quyền **Chỉ đọc** cho lần đầu. Chi tiết từng bước ở
+[tài liệu Chatbot của SenOS](https://git.javisos.com/javis-os/blob/docs/25-chatbot.md).
 
 ### 4. Nhắn thử trước khi bật cho khách
 

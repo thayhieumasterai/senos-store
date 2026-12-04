@@ -3,8 +3,8 @@
   "format_version": 1,
   "updated": "2026-12-01",
   "store": {
-    "name": "Kho cài đặt Javis",
-    "url": "https://git.javisos.com/javis-store"
+    "name": "Kho cài đặt SenOS",
+    "url": "https://github.com/thayhieumasterai/senos-store"
   },
   "_doc": "Danh mục SenOS đọc thẳng. Thêm một mục ở đây là mọi máy đang chạy SenOS thấy ngay, không cần bản cập nhật. Cách gửi gói: xem CONTRIBUTING.md. Trường _doc và mọi khoá lạ khác đều bị SenOS bỏ qua khi đọc.",
   "packs": [
@@ -149,8 +149,8 @@
         "en": "Pancake chat"
       },
       "description": {
-        "vi": "Đưa hộp thư Shopee, TikTok Shop, Lazada, TikTok, LINE... trên Pancake (pages.fm) vào Hộp thư của Javis để bot trả lời khách, không cần tên miền. Kèm một kết nối cho Javis đọc hội thoại, thống kê, gắn thẻ, phân công, ghi chú khách, trả lời bằng chữ hoặc ảnh. Mỗi page dán Page ID và Page Access Token là xong.",
-        "en": "Brings the Shopee, TikTok Shop, Lazada, TikTok, LINE... inboxes of Pancake (pages.fm) into the Javis inbox so a bot answers customers, no domain needed. Plus a connection for Javis to read chats and stats, tag, assign, add customer notes and reply with text or images. Paste each page's Page ID and Page Access Token."
+        "vi": "Đưa hộp thư Shopee, TikTok Shop, Lazada, TikTok, LINE... trên Pancake (pages.fm) vào Hộp thư của SenOS để bot trả lời khách, không cần tên miền. Kèm một kết nối cho SenOS đọc hội thoại, thống kê, gắn thẻ, phân công, ghi chú khách, trả lời bằng chữ hoặc ảnh. Mỗi page dán Page ID và Page Access Token là xong.",
+        "en": "Brings the Shopee, TikTok Shop, Lazada, TikTok, LINE... inboxes of Pancake (pages.fm) into the SenOS inbox so a bot answers customers, no domain needed. Plus a connection for SenOS to read chats and stats, tag, assign, add customer notes and reply with text or images. Paste each page's Page ID and Page Access Token."
       },
       "version": "1.2.1",
       "author": {
@@ -178,8 +178,8 @@
       },
       "download": {
         "url": "dist/javis-pancake-chat-1.2.1.zip",
-        "sha256": "aeede7783ae6c62cb374512122e857351d1d123f9c16a97f2297bc8aa32ef003",
-        "size": 46890
+        "sha256": "56ed00e60dbdabba12a57dc4cef1684be39ed8c2251ff1a22963d3438d94e559",
+        "size": 46898
       }
     },
     {
@@ -190,8 +190,8 @@
         "en": "TikTok Shop: Buyer chat"
       },
       "description": {
-        "vi": "Đưa chat của người mua TikTok Shop vào Hộp thư của Javis để bot trả lời khách và bạn trả lời tay, nối thẳng API chính chủ của TikTok Shop, không qua bên thứ ba. Bot đọc được thẻ sản phẩm, thẻ đơn hàng và ảnh khách gửi, gửi lại chữ và ảnh. Cần app trên TikTok Shop Partner Center được duyệt quyền Customer Service, Javis có địa chỉ https và bản 0.675.1 trở lên.",
-        "en": "Brings TikTok Shop buyers' chats into the Javis inbox so a bot answers and you reply by hand, straight through TikTok Shop's official API with no third party. The bot reads product cards, order cards and images, and replies with text and images. Needs a TikTok Shop Partner Center app approved for Customer Service, Javis on an https address, version 0.675.1 or newer."
+        "vi": "Đưa chat của người mua TikTok Shop vào Hộp thư của SenOS để bot trả lời khách và bạn trả lời tay, nối thẳng API chính chủ của TikTok Shop, không qua bên thứ ba. Bot đọc được thẻ sản phẩm, thẻ đơn hàng và ảnh khách gửi, gửi lại chữ và ảnh. Cần app trên TikTok Shop Partner Center được duyệt quyền Customer Service, SenOS có địa chỉ https và bản 0.675.1 trở lên.",
+        "en": "Brings TikTok Shop buyers' chats into the SenOS inbox so a bot answers and you reply by hand, straight through TikTok Shop's official API with no third party. The bot reads product cards, order cards and images, and replies with text and images. Needs a TikTok Shop Partner Center app approved for Customer Service, SenOS on an https address, version 0.675.1 or newer."
       },
       "version": "1.0.0",
       "author": {
@@ -217,8 +217,8 @@
       },
       "download": {
         "url": "dist/javis-tiktok-shop-chat-1.0.0.zip",
-        "sha256": "ca19fb35f88cbec9fc3ba17f3563b17c46e6b4c1cba496412a036509c7738e1b",
-        "size": 25609
+        "sha256": "8d1e7ab496fadfd6be287d27be516b790e26588eb1c8ab48c88b32f415261b30",
+        "size": 25621
       }
     },
     {
@@ -229,8 +229,8 @@
         "en": "Shopee: Buyer chat"
       },
       "description": {
-        "vi": "Đưa chat của người mua Shopee vào Hộp thư của Javis để bot trả lời khách và bạn trả lời tay, nối thẳng API chính chủ của Shopee, không qua bên thứ ba. Bot đọc được thẻ sản phẩm, thẻ đơn hàng và ảnh khách gửi, gửi lại chữ và ảnh. Chỉ dùng được khi Shopee đã mở quyền SellerChat cho app của bạn (phải xin Shopee); chưa có thì dùng gói Pancake hội thoại. Cần Javis có địa chỉ https và bản 0.675.1 trở lên.",
-        "en": "Brings Shopee buyers' chats into the Javis inbox so a bot answers and you reply by hand, straight through Shopee's official API with no third party. The bot reads product cards, order cards and images, and replies with text and images. Works only once Shopee has opened the SellerChat API to your app (you must ask Shopee); until then use the Pancake chat pack. Needs Javis on an https address, version 0.675.1 or newer."
+        "vi": "Đưa chat của người mua Shopee vào Hộp thư của SenOS để bot trả lời khách và bạn trả lời tay, nối thẳng API chính chủ của Shopee, không qua bên thứ ba. Bot đọc được thẻ sản phẩm, thẻ đơn hàng và ảnh khách gửi, gửi lại chữ và ảnh. Chỉ dùng được khi Shopee đã mở quyền SellerChat cho app của bạn (phải xin Shopee); chưa có thì dùng gói Pancake hội thoại. Cần SenOS có địa chỉ https và bản 0.675.1 trở lên.",
+        "en": "Brings Shopee buyers' chats into the SenOS inbox so a bot answers and you reply by hand, straight through Shopee's official API with no third party. The bot reads product cards, order cards and images, and replies with text and images. Works only once Shopee has opened the SellerChat API to your app (you must ask Shopee); until then use the Pancake chat pack. Needs SenOS on an https address, version 0.675.1 or newer."
       },
       "version": "1.0.0",
       "author": {
@@ -256,8 +256,8 @@
       },
       "download": {
         "url": "dist/javis-shopee-chat-1.0.0.zip",
-        "sha256": "a9cf9ecbd26a1d3ccf9219c4f7a4ebd7314ac013f87b96d0153fd9961b626357",
-        "size": 29718
+        "sha256": "783f7dc5d0b09ee4aa91e3f807d8f01996bf853124f4fa6c173c36991bc334c1",
+        "size": 29731
       }
     },
     {
@@ -289,8 +289,8 @@
       },
       "download": {
         "url": "dist/javis-kiotviet-1.0.2.zip",
-        "sha256": "c34976a91b4f66829863de6b4123dde25d3a22bb822dd54a2134ff75f87b318b",
-        "size": 19878
+        "sha256": "464393f057fb3a6b981e064fcaa2106aae12679d380f1623afded917259eba82",
+        "size": 19880
       }
     },
     {
@@ -355,8 +355,8 @@
       },
       "download": {
         "url": "dist/javis-haravan-1.0.2.zip",
-        "sha256": "d0dd3688343d6bfeb50678c13056f17a2d8f42d3a9b144ea7ba34c5791ac39cc",
-        "size": 24274
+        "sha256": "d7cd4827ee8ba4ac997d816f8fbbf7cfd5c48610e8b3c97cdc45032d00295ab6",
+        "size": 24276
       }
     },
     {
@@ -388,8 +388,8 @@
       },
       "download": {
         "url": "dist/javis-nhanh-1.0.2.zip",
-        "sha256": "3afac62547c5580eafd5c028f3a00658b807df77d7b1c34b86a3d92472b86aa8",
-        "size": 16363
+        "sha256": "a2408cba3840782a38071bc4567a19b5290e82fb5f81f247a1ccd9953cf85643",
+        "size": 16364
       }
     },
     {
@@ -421,8 +421,8 @@
       },
       "download": {
         "url": "dist/javis-shopify-1.0.3.zip",
-        "sha256": "042e9925536c63a0c759da72cba75aee6ee204683f41b05a85bc31c173f6fc2e",
-        "size": 15127
+        "sha256": "bfdda7c1cfbf7641667d2e1468630e8ee2e86960a0ad047da3f8b633f664b2bd",
+        "size": 15129
       }
     },
     {
@@ -1196,8 +1196,8 @@
       },
       "download": {
         "url": "dist/javis-mineflow-1.0.1.zip",
-        "sha256": "02165f810a7515b365e63e6c427964b49b4cda96ee8df189e4ca8d6ff0dcbf43",
-        "size": 54634
+        "sha256": "91aeec999b589b89b3ffde453a08b076499a9cde03611dc374db0ae4d6a4d5a3",
+        "size": 54639
       }
     },
     {
@@ -1276,8 +1276,8 @@
         "en": "Zernio: Multi-channel posting and messaging"
       },
       "description": {
-        "vi": "Đăng bài khắp mạng xã hội qua MCP chính chủ của Zernio, và đưa tin nhắn TikTok, WeChat, LINE, X... của các tài khoản đã nối trong Zernio vào Hộp thư của Javis để bot trả lời khách, không cần tên miền. Xem số liệu, giờ đăng tốt nhất, trả lời bình luận. Đăng ký miễn phí qua link của Javis, dán API key là xong.",
-        "en": "Post across social networks through Zernio's official MCP, and bring the TikTok, WeChat, LINE, X... messages of the accounts connected in Zernio into the Javis inbox so a bot answers customers, no domain needed. See analytics and best times to post, reply to comments. Sign up free through Javis's link and paste an API key."
+        "vi": "Đăng bài khắp mạng xã hội qua MCP chính chủ của Zernio, và đưa tin nhắn TikTok, WeChat, LINE, X... của các tài khoản đã nối trong Zernio vào Hộp thư của SenOS để bot trả lời khách, không cần tên miền. Xem số liệu, giờ đăng tốt nhất, trả lời bình luận. Đăng ký miễn phí qua link của SenOS, dán API key là xong.",
+        "en": "Post across social networks through Zernio's official MCP, and bring the TikTok, WeChat, LINE, X... messages of the accounts connected in Zernio into the SenOS inbox so a bot answers customers, no domain needed. See analytics and best times to post, reply to comments. Sign up free through SenOS's link and paste an API key."
       },
       "version": "1.2.1",
       "author": {
@@ -1305,8 +1305,8 @@
       },
       "download": {
         "url": "dist/javis-zernio-1.2.1.zip",
-        "sha256": "dfb0ba63778b8fb4f29a96ec20061108f502e5fe8d932cb78b5f17683cb6f27e",
-        "size": 30377
+        "sha256": "cbef7f0a2fa7d040b38043373ff0e83056aae42f8c2e7187212b73eb2f3f0d7c",
+        "size": 30392
       }
     },
     {
@@ -2552,8 +2552,8 @@
       },
       "download": {
         "url": "dist/javis-tts-dropship-1.1.2.zip",
-        "sha256": "4fa2f62238dcc2be38f6dbf226cf8992aac66444860bbc803d782db4a8d13982",
-        "size": 64770
+        "sha256": "ca0f692243c28bdf496830412e23e137d9fca3738d6457cd9706aa33e9040c1e",
+        "size": 64773
       }
     },
     {
@@ -2583,8 +2583,8 @@
       "icon": "packs/javis.gate/assets/javis-gate.png",
       "download": {
         "url": "dist/javis-gate-2.2.4.zip",
-        "sha256": "87a368e223dcc19570a46a5b8f1f74efb24c9e53538aec798855d847fc5ec5c6",
-        "size": 41381
+        "sha256": "d84169a282a09cc0210a09638ac5a614594a871b1dcb1813bfb76303e60380e2",
+        "size": 41369
       },
       "replaces": [
         "javis.javis-trong-chatgpt"
@@ -2790,8 +2790,8 @@
       },
       "download": {
         "url": "dist/javis-zalo-2.0.2.zip",
-        "sha256": "3d80e01a77ac86464efed6407591ce5a53c34954afb61a6efb0c87e9c99d1812",
-        "size": 44498
+        "sha256": "db79f7f0e868b4c5b7c0d4f17fc9a8771b1b90652364746b85149e95b0efd783",
+        "size": 44510
       }
     },
     {
@@ -2802,8 +2802,8 @@
         "en": "WhatsApp personal"
       },
       "description": {
-        "vi": "Quét QR WhatsApp như Zalo cá nhân: khách nhắn vào Hộp thư của Javis, bot trả lời bằng chính số của bạn, bạn tiếp quản khi cần. KHÔNG chính thức (thư viện Baileys): WhatsApp có thể khoá số, nên dùng số phụ. Đọc cảnh báo trước khi cài.",
-        "en": "Scan a WhatsApp QR code like personal Zalo: customers land in the Javis inbox, a bot answers from your own number, you take over when needed. UNOFFICIAL (Baileys library): WhatsApp may ban the number, so use a spare one. Read the warnings before installing."
+        "vi": "Quét QR WhatsApp như Zalo cá nhân: khách nhắn vào Hộp thư của SenOS, bot trả lời bằng chính số của bạn, bạn tiếp quản khi cần. KHÔNG chính thức (thư viện Baileys): WhatsApp có thể khoá số, nên dùng số phụ. Đọc cảnh báo trước khi cài.",
+        "en": "Scan a WhatsApp QR code like personal Zalo: customers land in the SenOS inbox, a bot answers from your own number, you take over when needed. UNOFFICIAL (Baileys library): WhatsApp may ban the number, so use a spare one. Read the warnings before installing."
       },
       "version": "1.0.3",
       "author": {
@@ -2831,8 +2831,8 @@
       },
       "download": {
         "url": "dist/javis-whatsapp-1.0.3.zip",
-        "sha256": "4430df8d14127f8abe4670655e3b76367ea1e3d4cdad33a06a1b10f5cdcf6641",
-        "size": 31578
+        "sha256": "5b6ed001d8af2e7a809acf62bfa214410ea289035c81bb7e8e64f577e08486c4",
+        "size": 31581
       }
     },
     {
@@ -4311,8 +4311,8 @@
       },
       "download": {
         "url": "dist/javis-javis-vu-soul-1.1.1.zip",
-        "sha256": "a4f7e81b842f5b456b8aa9cff2a57e8548d5ce3970158bb64080f119d67f227b",
-        "size": 8267
+        "sha256": "9c0cfed7724a52ce428a653862834285c55e67dfb520f5b427c015b9385cef17",
+        "size": 8270
       },
       "replaces": [
         "javis.linh-hon-javis-vu"

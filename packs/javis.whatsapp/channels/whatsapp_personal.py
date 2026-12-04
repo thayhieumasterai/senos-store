@@ -1,5 +1,5 @@
 """Personal WhatsApp inbox channel: the private chats of a WhatsApp number signed in by QR code (the `whatsapp-personal`
-connection of this pack) land in the Javis inbox, and a Javis bot answers them, the way personal Zalo works.
+connection of this pack) land in the SenOS inbox, and a SenOS bot answers them, the way personal Zalo works.
 
 UNOFFICIAL. The connection runs on the community Baileys library, not on an API WhatsApp offers. A bot answering
 customers from a personal number is exactly the automation WhatsApp's terms forbid, and the number can be banned.
@@ -7,8 +7,8 @@ The pack's warnings say so before the QR scan; the account form repeats it.
 
 How messages arrive: the connection's MCP server (mcp-nguon/javis-whatsapp in the store) numbers every live message.
 This channel asks it every few seconds for what came after the last number (`whatsapp_get_updates`), through the same
-MCP session the rest of Javis uses, so there is still one WhatsApp socket per account. Nothing leaves this machine
-except through that session. A message Javis sent carries `by_javis` (its id is chosen before sending), a message
+MCP session the rest of SenOS uses, so there is still one WhatsApp socket per account. Nothing leaves this machine
+except through that session. A message SenOS sent carries `by_javis` (its id is chosen before sending), a message
 the owner typed on the phone is `from_me` without it: the inbox shows it and the bot steps aside.
 
 Private chats only in this version: group messages are left alone.
@@ -125,7 +125,7 @@ _GONE = ("tài khoản WhatsApp này không còn ở trang Kết nối (hoặc �
 
 
 async def call(conn_id: str, tool: str, args: dict):
-    """Call one tool of the connection's MCP through Javis's session pool. Raises WhatsAppError with the reason."""
+    """Call one tool of the connection's MCP through SenOS's session pool. Raises WhatsAppError with the reason."""
     conn = connection(conn_id)
     if not conn:
         raise WhatsAppError(localefmt.chu(*_GONE))
@@ -415,7 +415,7 @@ class WhatsAppPersonalBot(HangLuot):
         if ev.get("is_group"):
             return 0          # private chats only in this version
         if ev.get("by_javis"):
-            return 0          # Javis's own reply coming back
+            return 0          # SenOS's own reply coming back
         chat = str(ev.get("chat_id") or "")
         if not chat:
             return 0
@@ -596,7 +596,7 @@ Transport = WhatsAppPersonalBot
 
 
 async def gui(tk: dict, chat_id: str, text: str, chat_type: str = "private"):
-    """Send one text from the inbox (the owner, or Javis's inbox_reply tool). `(ok, error)`."""
+    """Send one text from the inbox (the owner, or SenOS's inbox_reply tool). `(ok, error)`."""
     cid = connection_id_of(tk.get("token"))
     if not cid:
         return False, localefmt.chu(*_GONE)

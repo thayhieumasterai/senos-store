@@ -1,4 +1,4 @@
-"""The WhatsApp personal inbox channel of javis.whatsapp (channels/whatsapp_personal.py), on a real Javis OS.
+"""The WhatsApp personal inbox channel of javis.whatsapp (channels/whatsapp_personal.py), on a real SenOS.
 
     JAVIS_OS_DIR=../javis-os python tests/javis.whatsapp/test_whatsapp_channel.py
 
@@ -8,8 +8,8 @@ temporary state dir and consented like the installer does. Checks:
 1. The channel loads from the pack with its logo, private chats only, and its account picker lists the scanned
    numbers without their session folder.
 2. The first look only takes the starting number (a new bot never answers old chats).
-3. Customer text and images go to the bot (the image copied where Javis keeps attachments), the owner typing on the
-   phone goes to the inbox as staff, Javis's own echo and group messages are left alone.
+3. Customer text and images go to the bot (the image copied where SenOS keeps attachments), the owner typing on the
+   phone goes to the inbox as staff, SenOS's own echo and group messages are left alone.
 4. A restart reads on from the saved number: nothing is answered twice.
 5. A logged-out or banned account stops with a clear error on the bot card.
 6. Sending: markdown becomes WhatsApp marks, the bot's split marks become several messages, a file is copied into the
@@ -29,14 +29,14 @@ PACK = STORE / "packs" / "javis.whatsapp"
 ROOT = Path(os.environ.get("JAVIS_OS_DIR") or (STORE.parent / "javis-os")).resolve()
 SERVER = ROOT / "server"
 if not (SERVER / "channels" / "__init__.py").is_file():
-    raise SystemExit(f"Javis OS checkout not found at {ROOT} (set JAVIS_OS_DIR)")
+    raise SystemExit(f"SenOS checkout not found at {ROOT} (set JAVIS_OS_DIR)")
 if not (SERVER / "qr_login.py").is_file():
-    print(f"skip: {ROOT} has no QR gate for packs (server/qr_login.py, Javis OS 0.681.0)")
+    print(f"skip: {ROOT} has no QR gate for packs (server/qr_login.py, SenOS 0.681.0)")
     sys.exit(0)
 sys.path.insert(0, str(SERVER))
 
 STATE = tempfile.mkdtemp(prefix="javis-whatsapp-channel-")
-os.environ["JAVIS_STATE_DIR"] = STATE
+os.environ["SENOS_STATE_DIR"] = STATE
 
 fails = []
 
@@ -160,11 +160,11 @@ async def scenario():
           DISPATCHED[0])
     img = DISPATCHED[1][1]
     copied = re.search(r"(/\S+?\.jpg)\]", img)
-    check("an image is copied where Javis keeps attachments and named in the message",
+    check("an image is copied where SenOS keeps attachments and named in the message",
           copied and Path(copied.group(1)).is_file() and str(DL) in copied.group(1) and "mau nay" in img, img)
     check("the owner typing on the phone reaches the inbox as staff (the bot steps aside)",
           len(STAFF) == 1 and STAFF[0][0] == "staff_sent" and "anh that" in STAFF[0][1]["text"], STAFF)
-    check("Javis's own echo and the group message are left alone", all("group chat" not in d[1] and "Da con a" not in d[1] for d in DISPATCHED))
+    check("SenOS's own echo and the group message are left alone", all("group chat" not in d[1] and "Da con a" not in d[1] for d in DISPATCHED))
     check("the reading number is saved", json.loads(bot._state_file().read_text())["seq"] == 10)
 
     again = make_bot()

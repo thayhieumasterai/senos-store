@@ -74,9 +74,9 @@ async def _authorize(request, ctx):
     a = m.app_of(app_key) if m else {}
     if not m or not a.get("app_secret") or not a.get("service_id"):
         return _page(localefmt.chu("Chưa đủ thông tin app", "The app is not set up yet"), localefmt.chu(
-            "Điền App key, App secret và Service ID trên form thêm tài khoản, bấm Tải shop một lần để Javis lưu app, "
+            "Điền App key, App secret và Service ID trên form thêm tài khoản, bấm Tải shop một lần để SenOS lưu app, "
             "rồi mở lại link này.",
-            "Fill in the App key, App secret and Service ID on the add-account form, press Load shops once so Javis "
+            "Fill in the App key, App secret and Service ID on the add-account form, press Load shops once so SenOS "
             "saves the app, then open this link again."), False)
     return RedirectResponse(m.authorize_url(app_key, m.new_state(app_key)), status_code=302)
 
@@ -89,16 +89,16 @@ async def _callback(request, ctx):
     code = str(q.get("code") or "").strip()
     if not app_key or not code:
         return _page(localefmt.chu("Link cấp quyền đã hết hạn", "The authorization link has expired"), localefmt.chu(
-            "Mở lại Link cấp quyền trên form thêm tài khoản của Javis.",
-            "Open the Authorization link on Javis's add-account form again."), False)
+            "Mở lại Link cấp quyền trên form thêm tài khoản của SenOS.",
+            "Open the Authorization link on SenOS's add-account form again."), False)
     try:
         shops = await m.complete_authorization(app_key, code)
     except m.TikTokShopError as e:
         return _page(localefmt.chu("Chưa cấp quyền được", "The authorization did not go through"), str(e), False)
     names = ", ".join(s["shop_name"] for s in shops) or "-"
     return _page(localefmt.chu("Đã cấp quyền", "Authorized"), localefmt.chu(
-        f"Shop: {names}. Quay lại form thêm tài khoản của Javis, bấm Tải shop rồi chọn shop.",
-        f"Shops: {names}. Go back to Javis's add-account form, press Load shops and pick the shop."), True)
+        f"Shop: {names}. Quay lại form thêm tài khoản của SenOS, bấm Tải shop rồi chọn shop.",
+        f"Shops: {names}. Go back to SenOS's add-account form, press Load shops and pick the shop."), True)
 
 
 def register(ctx):

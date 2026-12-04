@@ -4,16 +4,16 @@
 
 No network: a fake Shopee Open Platform on 127.0.0.1 stands in for partner.shopeemobile.com (JAVIS_SHOPEE_API, loopback
 only). The fake checks every request's signature with the v2 algorithm of Shopee's docs, so a wrong signature fails
-here as it would on Shopee. Checked through Javis's own routes and the transport:
+here as it would on Shopee. Checked through SenOS's own routes and the transport:
 1. The channel loads with its logo, its declared form (Partner ID, key, shop select) and no secret in a URL.
 2. Signing matches a hand-computed example; the info box shows the redirect domain and the authorization link.
 3. Authorization: Load shops saves the app (key encrypted on disk) and says what to do while no shop is authorized;
-   the authorize link redirects to Shopee's auth_partner with a signed redirect back to this Javis carrying a state;
+   the authorize link redirects to Shopee's auth_partner with a signed redirect back to this SenOS carrying a state;
    the callback refuses a bad state, exchanges the code, reads the shop's name and stores the tokens encrypted; Load
    shops then lists the shop.
 4. An account is created through POST /channels/accounts; the account holds no secret.
 5. The poller: history is not answered; a buyer's text is answered once to the buyer's id; product and order cards
-   become context; Javis's own reply and Shopee's auto-reply are ignored; a staff reply makes the bot step aside; a
+   become context; SenOS's own reply and Shopee's auto-reply are ignored; a staff reply makes the bot step aside; a
    restart answers nothing again; an expiring token is refreshed (the refresh token rotates) and two refreshes at once
    spend it once.
 6. Inbox replies (text, image upload), a missing SellerChat permission says so, nothing leaks a secret.
@@ -37,11 +37,11 @@ PACK = STORE / "packs" / "javis.shopee-chat"
 ROOT = Path(os.environ.get("JAVIS_OS_DIR") or (STORE.parent / "javis-os")).resolve()
 SERVER = ROOT / "server"
 if not (SERVER / "channels" / "__init__.py").is_file():
-    raise SystemExit(f"Javis OS checkout not found at {ROOT} (set JAVIS_OS_DIR)")
+    raise SystemExit(f"SenOS checkout not found at {ROOT} (set JAVIS_OS_DIR)")
 sys.path.insert(0, str(SERVER))
 
 STATE = tempfile.mkdtemp(prefix="javis-shopee-channel-")
-os.environ["JAVIS_STATE_DIR"] = STATE
+os.environ["SENOS_STATE_DIR"] = STATE
 os.environ["JAVIS_ALLOWED_HOSTS"] = "javis.example.com"
 
 fails = []
@@ -215,10 +215,10 @@ import httpx  # noqa: E402
 fake = httpx.get(loc).json() if loc.startswith(BASE) else {}
 red = urlparse(fake.get("redirect") or "")
 state = parse_qs(red.query).get("state", [""])[0]
-check("3. ...signed, redirecting back to this Javis's callback with a state", fake.get("ok") and
+check("3. ...signed, redirecting back to this SenOS's callback with a state", fake.get("ok") and
       f"{red.scheme}://{red.netloc}{red.path}" == "https://javis.example.com/ext/shopee-inbox/callback" and state, fake)
 r = c.get("/ext/shopee-inbox/callback", params={"code": "SHPCODE", "shop_id": SHOP_ID, "state": "forged"})
-check("3. the callback refuses a state Javis did not make", r.status_code == 200 and "Shop Demo" not in r.text)
+check("3. the callback refuses a state SenOS did not make", r.status_code == 200 and "Shop Demo" not in r.text)
 r = c.get("/ext/shopee-inbox/callback", params={"code": "SHPCODE", "shop_id": SHOP_ID, "state": state})
 check("3. the callback exchanges the code and names the shop", r.status_code == 200 and "Shop Demo Shopee" in r.text,
       r.text[:300])
@@ -281,7 +281,7 @@ async def scenario():
         check("5. the reply went to the buyer's id as plain text", DB["sent"] and DB["sent"][-1] == {
             "to_id": 5001, "message_type": "text", "content": {"text": "Dạ shop còn hàng ạ"}}, DB["sent"][-1:])
         await b.poll_once(cl)
-        check("5. Javis's own reply is neither answered nor staff", len(answers) == 1 and not events, (answers, events))
+        check("5. SenOS's own reply is neither answered nor staff", len(answers) == 1 and not events, (answers, events))
         add_msg("5001", "item", {"shop_id": int(SHOP_ID), "item_id": 24680})
         add_msg("5001", "text", {"text": "Cảm ơn bạn đã nhắn tin, shop sẽ trả lời ngay"}, from_shop=True,
                 source="auto_reply")

@@ -86,8 +86,8 @@ Bên thứ 3 ra bản mới thì mọi máy chạy bản đó ở lần khởi �
 Hai ngoại lệ, khai bằng `ngoai_le_ban_chinh_thuc` ở gốc khuôn connector, một câu nói rõ vì sao:
 
 - Bên thứ 3 chưa phát hành bản nào, nên chỉ có đường GitHub.
-- Javis thôi đi theo bản gốc và tự giữ một bản riêng. Ví dụ duy nhất hiện có: Zalo trong app, từ
-  Javis 0.83.0 chạy [`javis-zalo`](https://git.javisos.com/javis-zalo) (bản CLI riêng, ghim
+- SenOS thôi đi theo bản gốc và tự giữ một bản riêng. Ví dụ duy nhất hiện có: Zalo trong app, từ
+  SenOS 0.83.0 chạy [`javis-zalo`](https://git.javisos.com/javis-zalo) (bản CLI riêng, ghim
   theo tag phát hành), chỉ thư viện `zca-js` bên dưới là còn đi theo bản chính thức.
 
 `tools/kiem-tra.py` chặn mọi connector `npx`/`uvx` không theo luật này.
@@ -131,13 +131,13 @@ không có trong danh sách đọc phải rơi về `danger`, để lệnh bên 
 
 ## Điều gì bị từ chối
 
-- `transport: internal` - đường riêng của lõi Javis, không khai bằng gói.
-- `auth.type: qr` không kèm `auth.login`. Từ Javis 0.681.0 gói khai được đăng nhập QR (như Zalo cá nhân) theo mục
-  "Đăng nhập bằng QR" dưới đây; thiếu một điều kiện là Javis không nạp connector đó.
+- `transport: internal` - đường riêng của lõi SenOS, không khai bằng gói.
+- `auth.type: qr` không kèm `auth.login`. Từ SenOS 0.681.0 gói khai được đăng nhập QR (như Zalo cá nhân) theo mục
+  "Đăng nhập bằng QR" dưới đây; thiếu một điều kiện là SenOS không nạp connector đó.
 - Gói làm thay việc đã có MCP chính chủ. Đấu MCP đó vào còn hơn.
 - Gói tự ý gửi dữ liệu người dùng đi đâu đó, kể cả "để thống kê".
 
-## Đăng nhập bằng QR (từ Javis 0.681.0)
+## Đăng nhập bằng QR (từ SenOS 0.681.0)
 
 Gói thêm được một tài khoản đăng nhập bằng quét QR, kiểu Zalo cá nhân. QR là trao trọn một tài khoản cá nhân, thường qua
 một thư viện không chính thức, nên luật chặt hơn connector thường. Mẫu: `packs/javis.whatsapp/`.
@@ -145,10 +145,10 @@ một thư viện không chính thức, nên luật chặt hơn connector thư�
 - `transport: stdio`, `isolate_home: true` (mỗi tài khoản một thư mục phiên riêng) và
   `auth: {type: qr, login: {args: [...], timeout_s: 300}, warnings: [...]}`. `login.args` chạy bằng chính `command` của
   connector, trong một HOME mới; MCP sau đó chạy trong đúng HOME đó.
-- Lệnh đăng nhập in mỗi dòng một JSON: `{"event":"qr","text":...}` (Javis tự vẽ mã), `{"event":"scanned"}`,
+- Lệnh đăng nhập in mỗi dòng một JSON: `{"event":"qr","text":...}` (SenOS tự vẽ mã), `{"event":"scanned"}`,
   `{"event":"login","id":...,"name":...}` hoặc `{"event":"error","message":...}`. Chi tiết ở `server/qr_login.py`
-  của Javis OS.
-- `auth.warnings`: 1 đến 12 câu cảnh báo CỤ THỂ (rủi ro khoá tài khoản, ai giữ phiên, dữ liệu đi đâu, cách gỡ). Javis
+  của SenOS.
+- `auth.warnings`: 1 đến 12 câu cảnh báo CỤ THỂ (rủi ro khoá tài khoản, ai giữ phiên, dữ liệu đi đâu, cách gỡ). SenOS
   hiện chúng trong nút (i) trên màn quét và bắt người dùng tích "đã đọc" trước khi hiện mã. `risk` là một câu ngắn
   (tới 100 ký tự) đứng ngoài. Kèm bản tiếng Anh trong `i18n.en` (`name`, `description`, `guide`, `risk`, `warnings`).
 - `compat.app` từ `>=0.681.0`. `tools/kiem-tra.py` soát cả mấy điều trên.
