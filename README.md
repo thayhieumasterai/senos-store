@@ -1,6 +1,6 @@
 # Kho cài đặt SenOS
 
-> Kho này bắt nguồn từ [Javis Store](https://github.com/blogminhquy/javis-store) của Nguyễn Minh Quý. Mã gói (`javis.*`) được giữ nguyên để mọi gói cài và chạy đúng trên SenOS.
+Trợ lý, kỹ năng, quy trình, công cụ và kết nối làm sẵn cho [Javis OS](https://git.javisos.com/javis-os).
 
 Trợ lý, kỹ năng, quy trình, công cụ và kết nối làm sẵn cho [SenOS](https://github.com/thayhieumasterai/senos-os).
 
@@ -61,8 +61,8 @@ mục trong `index.json`. Mọi gói đều **được người phát hành kho 
 ## Định dạng
 
 Định dạng `index.json` và cách viết một gói: xem
-[docs/dev/pack-store-index.md](https://github.com/thayhieumasterai/senos-os/blob/main/docs/dev/pack-store-index.md)
-trong repo SenOS.
+[docs/dev/pack-store-index.md](https://git.javisos.com/javis-os/blob/docs/dev/pack-store-index.md)
+trong repo Javis OS.
 
 ## Danh bạ tên gói thuê bao
 
